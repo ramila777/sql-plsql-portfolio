@@ -1,2 +1,2 @@
-# data-analytics-portflio
+# sql-plsql-portflio
 SQL projects
