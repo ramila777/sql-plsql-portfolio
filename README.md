@@ -142,7 +142,7 @@ A few deliberate simplifications, made explicit so they read as decisions rather
 - Oracle Database
 - Oracle SQL Developer
 - dbdiagram.io (ERD)
-- [![ERD Diagram](sql/erd_diagram.png)](sql/erd_diagram.png)
+-[![ERD Diagram](sql/erd_diagram.png)](sql/erd_diagram.png)
 ## How to Run
 
 1. Run `sql/00_drop_tables.sql` if you want a clean start.
