@@ -142,8 +142,7 @@ A few deliberate simplifications, made explicit so they read as decisions rather
 - Oracle Database
 - Oracle SQL Developer
 - dbdiagram.io (ERD)
-- ![ERD Diagram](sql/erd_diagram.png)
-
+- [![ERD Diagram](images/erd_diagram.png)](images/erd_diagram.png)
 ---
 
 ## How to Run
