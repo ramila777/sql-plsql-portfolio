@@ -1,6 +1,7 @@
 -- 03_subqueries.sql
 -- Layered business questions using subqueries and inline aggregations
 
+-- Note: Credit/Loan balances are negative, so SUM(balance) is a net position (assets minus liabilities).
 -- Customers whose total balance > 5000
 SELECT customer_id, total_balance
 FROM (
