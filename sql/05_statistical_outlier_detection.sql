@@ -1,9 +1,10 @@
 -- 05_statistical_outlier_detection.sql
 -- Statistical methods for identifying transaction anomalies
 
--- Basic stats
-SELECT ROUND(AVG(amount), 2) AS avg_amount,
-       ROUND(STDDEV(amount), 2) AS stddev_amount
+-- Basic stats (sample vs population standard deviation)
+SELECT ROUND(AVG(amount), 2)         AS avg_amount,
+       ROUND(STDDEV_SAMP(amount), 2) AS sd_sample,
+       ROUND(STDDEV_POP(amount), 2)  AS sd_population
 FROM transactions;
 
 -- Z-score outliers (|z| > 2)
