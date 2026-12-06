@@ -29,6 +29,8 @@ This approach mirrors real analyst work far more closely than a polished toy dat
 **Account types:** Savings, Checking, Credit, Fixed Deposit, Loan
 **Transaction types:** Deposit, Withdrawal
 
+![ERD Diagram](sql/erd_diagram.png)
+
 Data integrity is enforced with:
 
 - `PRIMARY KEY` and `FOREIGN KEY` constraints across all four tables
@@ -142,7 +144,7 @@ A few deliberate simplifications, made explicit so they read as decisions rather
 - Oracle Database
 - Oracle SQL Developer
 - dbdiagram.io (ERD)
--![ERD Diagram](sql/erd_diagram.png)
+
 ## How to Run
 
 1. Run `sql/00_drop_tables.sql` if you want a clean start.
