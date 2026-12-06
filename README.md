@@ -136,7 +136,6 @@ A few deliberate simplifications, made explicit so they read as decisions rather
 - CTAS for isolated, non-destructive performance testing
 - Query performance analysis with `EXPLAIN PLAN`, `DBMS_XPLAN`, and `DBMS_STATS`
 - Translating business questions into layered SQL queries
-
 ---
 
 ## Tools
