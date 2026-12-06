@@ -41,5 +41,11 @@ SELECT * FROM transactions_test WHERE account_id = 505;
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
+-- Observed (account_id = 505, 50,000 rows):
+--   BEFORE index -> TABLE ACCESS FULL                 (Cost 103)
+--   AFTER index  -> INDEX RANGE SCAN on IDX_TRANS_TEST_ACC_ID (Cost 12)
+-- account_id has ~5000 distinct values, so the filter is highly selective
+-- and the optimizer prefers the index over a full table scan.
+
 -- Cleanup (optional)
 -- DROP TABLE transactions_test PURGE;
