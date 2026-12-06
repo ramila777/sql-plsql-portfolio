@@ -86,7 +86,7 @@ flowchart LR
 
 - Ranked accounts by balance (`RANK` + `DENSE_RANK`, `NULLS LAST`)
 - Compared each transaction to the previous one on the same account (`LAG`, partitioned by `account_id`)
-- Calculated Month-over-Month transaction volume change, excluding NULL-amount transactions and using `NVL` so the first month's comparison does not collapse to `NULL`
+- Calculated Month-over-Month change in net transaction amount using `LAG`; the first month is intentionally `NULL` because there is no prior month to compare with
 
 ### 5. Statistical Outlier Detection
 
@@ -108,8 +108,7 @@ Two independent methods applied to the same transaction data:
 - Populated the test table with 50,000 synthetic rows
 - Refreshed optimizer statistics with `DBMS_STATS.GATHER_TABLE_STATS` before evaluating plans
 - Compared `EXPLAIN PLAN` output before and after indexing `account_id`
-- Documented both possible outcomes (`INDEX RANGE SCAN` or continued `TABLE ACCESS FULL`) — the CBO can legitimately choose either depending on selectivity
-
+- Observed the plan change from `TABLE ACCESS FULL` to `INDEX RANGE SCAN` after indexing, because `account_id` is highly selective (~5000 distinct values). The CBO's choice depends on selectivity.
 ---
 
 ## Design Notes
@@ -118,9 +117,10 @@ A few deliberate simplifications, made explicit so they read as decisions rather
 
 - **No indexes on foreign-key columns in the base schema.** This keeps the index behavior explored in `07_index_performance.sql` easy to isolate. In a production banking schema, FK columns would typically be indexed.
 - **No `SEQUENCE` objects** — primary keys are hardcoded for a small, readable demo dataset. In production, `SEQUENCE` or `IDENTITY` columns would be used.
-- **Selective `NOT NULL` usage** — `birth_date`, `phone_number`, and `transaction_type` intentionally allow `NULL`s to support the cleaning and detection exercises.
+- **Minimal constraints** — apart from primary keys, no `NOT NULL` constraints are defined, so columns such as `birth_date`, `phone_number`, `balance` and `transaction_type` can hold the intentional NULLs used in the data-quality exercise. In production, key business columns would be `NOT NULL`.
 - **Row-generation approach in 07** uses a straightforward PL/SQL loop for clarity. A set-based `CONNECT BY LEVEL` approach would be faster for larger volumes, but the loop keeps the synthetic-data logic easy to read and modify.
-
+- **Synthetic rows are for plan analysis only** and are not referentially consistent with `accounts`.
+- **Phone cleaning assumes US numbers** (`+1` + last 10 digits).
 ---
 
 ## Skills Demonstrated
@@ -142,7 +142,7 @@ A few deliberate simplifications, made explicit so they read as decisions rather
 - Oracle Database
 - Oracle SQL Developer
 - dbdiagram.io (ERD)
--[![ERD Diagram](sql/erd_diagram.png)](sql/erd_diagram.png)
+-![ERD Diagram](sql/erd_diagram.png)
 ## How to Run
 
 1. Run `sql/00_drop_tables.sql` if you want a clean start.
