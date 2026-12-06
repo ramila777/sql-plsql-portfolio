@@ -1,4 +1,6 @@
 -- 06_views_and_reporting.sql
+-- Oracle SQL Analytics Portfolio Project
+-- Reusable VIEW and MATERIALIZED VIEW for reporting
 
 -- Live reporting view
 CREATE OR REPLACE VIEW v_customer_account_summary AS
