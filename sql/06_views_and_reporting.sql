@@ -29,3 +29,7 @@ GROUP BY b.branch_name, b.city;
 
 -- Test
 SELECT * FROM mv_branch_balance_summary ORDER BY total_balance DESC;
+
+
+-- Manual refresh (complete) of the materialized view
+EXEC DBMS_MVIEW.REFRESH('MV_BRANCH_BALANCE_SUMMARY', 'C');
