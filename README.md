@@ -110,7 +110,7 @@ Two independent methods applied to the same transaction data:
 - Populated the test table with 50,000 synthetic rows
 - Refreshed optimizer statistics with `DBMS_STATS.GATHER_TABLE_STATS` before evaluating plans
 - Compared `EXPLAIN PLAN` output before and after indexing `account_id`
-- Observed the plan change from `TABLE ACCESS FULL` to `INDEX RANGE SCAN` after indexing, because `account_id` is highly selective (~5000 distinct values). The CBO's choice depends on selectivity.
+- Observed the plan change from `TABLE ACCESS FULL` (cost 103) to `INDEX RANGE SCAN` (cost 12) after indexing, because `account_id` is highly selective (~5000 distinct values). The CBO's choice depends on selectivity.
 ---
 
 ## Design Notes
