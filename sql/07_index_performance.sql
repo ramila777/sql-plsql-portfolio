@@ -1,5 +1,7 @@
 -- 07_index_performance.sql
--- Cost-Based Optimizer Index Performance Demo
+-- Oracle SQL Analytics Portfolio Project
+-- Cost-Based Optimizer index performance demo (CTAS + 50k rows + EXPLAIN PLAN)
+
 
 -- 1. CTAS: create isolated copy
 CREATE TABLE transactions_test AS
