@@ -17,16 +17,15 @@ SELECT account_id,
 FROM transactions
 ORDER BY account_id, transaction_date;
 
--- Month-over-Month transaction volume
+-- Month-over-Month net transaction amount
 SELECT transaction_month,
        total_amount,
-       NVL(LAG(total_amount) OVER (ORDER BY transaction_month), 0) AS prev_month_amount,
-       total_amount - NVL(LAG(total_amount) OVER (ORDER BY transaction_month), 0) AS mom_change
+       LAG(total_amount) OVER (ORDER BY transaction_month) AS prev_month_amount,
+       total_amount - LAG(total_amount) OVER (ORDER BY transaction_month) AS mom_change
 FROM (
     SELECT TRUNC(transaction_date, 'MM') AS transaction_month,
            SUM(amount) AS total_amount
     FROM transactions
-    WHERE amount IS NOT NULL
     GROUP BY TRUNC(transaction_date, 'MM')
 )
 ORDER BY transaction_month;
